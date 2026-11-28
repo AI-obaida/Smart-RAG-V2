@@ -1,0 +1,6 @@
+Classification and Regression
+
+Classification and Regression are the two primary categories of supervised machine learning tasks, distinguished fundamentally by the nature of the target output variable they predict. Classification predicts discrete, categorical class labels from a predefined finite set of options. For example, determining whether an incoming email is spam or legitimate represents binary classification, while categorizing news articles into sports, politics, technology, or finance represents multi-class classification. In contrast, Regression predicts continuous, numerical quantities that can take any real value within a range. Examples of regression tasks include forecasting tomorrow's exact temperature in degrees Celsius, estimating the market price of a house in dollars, or predicting patient length of stay in days. While both tasks learn a mapping function from input features to outputs using labeled training data, the distinction between discrete categories and continuous values dictates the choice of output layer design, loss functions, and performance evaluation metrics.
+
+Source: scikit-learn — https://scikit-learn.org/stable/supervised_learning.html
+Source: scikit-learn — https://developers.google.com/machine-learning/crash-course/classification
