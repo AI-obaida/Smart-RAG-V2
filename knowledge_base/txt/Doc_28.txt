@@ -1,0 +1,5 @@
+﻿Training and Test Dataset Splitting
+
+Splitting a dataset into separate training and testing subsets is a foundational best practice in Machine Learning designed to objectively measure how well a model generalizes to unseen data. The training subset is used to fit the model parameters. A held-out test subset is reserved for evaluating the finalized model on examples not used during fitting or model selection. There is no universally correct percentage for each subset: the split depends on dataset size, representativeness, class balance, grouping, time order, and the evaluation objective. Evaluating a model on the same data used to train it can produce overly optimistic performance estimates and fail to reveal overfitting. Keeping the test set separate from training and model selection provides an estimate of performance on unseen data. The reliability of this estimate depends on how representative the test set is and whether the splitting strategy reflects the intended deployment setting.
+
+Source: Google for Developers — https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets

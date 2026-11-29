@@ -1,0 +1,6 @@
+Forward Propagation and Backpropagation
+
+Training a Neural Network to make accurate predictions relies on an iterative two-phase learning cycle consisting of forward propagation and backpropagation. During forward propagation, input data enters the network and passes layer by layer through weights, biases, and activation functions until the output layer generates a prediction. Next, a loss function compares this prediction against the true target label to measure the exact prediction error. Backpropagation applies the chain rule through the computational graph to calculate how the loss changes with respect to the network parameters. Using the chain rule of calculus, backpropagation efficiently computes the gradient of the loss function with respect to every individual weight and bias in the network. Once all gradients are calculated, an optimization algorithm such as Stochastic Gradient Descent updates each weight slightly in the direction that reduces the error. Repeating this forward-and-backward cycle across thousands of training batches gradually tunes the network's parameters, enabling it to generalize accurately to new inputs.
+
+Source: PyTorch Tutorials — https://pytorch.org/tutorials/beginner/basics/autogradqs_tutorial.html
+Source: PyTorch Tutorials — https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
