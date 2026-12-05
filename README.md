@@ -51,13 +51,13 @@ The platform will maintain separate processing pipelines for each document type 
 
 ### Unified User Experience
 
-Users will interact with one application to search and retrieve information from supported PDF and TXT sources.
+Users interact with one application to search and retrieve information from supported PDF and TXT sources.
 
-The application will provide relevant retrieved content and source references. The existing PDF-based RAG functionality will be preserved while the TXT-based Information Retrieval capabilities are integrated.
+The application provides relevant retrieved content and source references. PDF semantic retrieval and TXT lexical retrieval are independent modes in the same web interface.
 
 The architecture is intended to keep document processing and retrieval components modular, maintainable, and independently testable.
 
-**Implementation status:** The PDF-based platform is the existing foundation. The TXT Information Retrieval pipeline and its integration are planned team development tasks.
+**Implementation status:** PDF and TXT modes are integrated; TXT uses the reviewed 30-document corpus and the frozen course ranking. Local live model verification is described below.
 
 ## Project Structure
 
@@ -78,7 +78,7 @@ Smart-RAG-V2/
 |
 |-- knowledge_base/
 |   `-- txt/
-|       `-- (30 TXT knowledge-base documents - planned)
+|       `-- (30 reviewed TXT knowledge-base documents)
 |
 |-- tests/
 |   |-- pdf/
@@ -96,7 +96,7 @@ Smart-RAG-V2/
 `-- README.md
 ```
 
-The directory structure above represents the planned organization of the project. Some directories will be created as the corresponding development tasks are implemented. Existing project files and functionality will be preserved during this process.
+The directory structure above summarizes the project organization; the TXT API and evaluation are included alongside the PDF services.
 
 The project separates API endpoints, application services, document processing, retrieval, AI logic, and database functionality to improve maintainability and independent testing.
 
@@ -206,7 +206,7 @@ The next development stage should begin after the previous stage has been review
 | Embeddings | sentence-transformers |
 | Embedding model | intfloat/multilingual-e5-small |
 | Vector search | pgvector cosine similarity |
-| Local LLM | Ollama with qwen2.5:3b |
+| Local LLM | Ollama (qwen2.5:3b, qwen2.5:7b, qwen3:4b) |
 | Frontend | HTML, Bootstrap, JavaScript |
 | Tests | pytest |
 
@@ -215,7 +215,7 @@ The next development stage should begin after the previous stage has been review
 - Python 3.11
 - PostgreSQL with the pgvector extension installed
 - Ollama installed and running
-- Ollama model: qwen2.5:3b
+- Ollama models for verified demo: qwen2.5:3b, qwen2.5:7b, qwen3:4b
 - Internet access for the initial embedding model download
 
 The application has been developed and tested locally on Windows.
@@ -281,6 +281,8 @@ Download the language model:
 
 ```powershell
 ollama pull qwen2.5:3b
+ollama pull qwen2.5:7b
+ollama pull qwen3:4b
 ```
 
 Verify that the model is available:
@@ -389,18 +391,46 @@ The current project foundation includes:
 - Browser-based user interface.
 - Automated tests.
 
-### Planned Development
-The following components are planned as part of the Information Retrieval course project:
-- Preparing a knowledge base of 30 TXT documents.
-- Implementing text preprocessing and an Inverted Index.
-- Implementing TF-IDF document ranking.
-- Retrieving the Top-5 relevant documents.
-- Integrating TXT retrieval into the unified application.
-- Evaluating retrieval performance using Precision@5.
-- Comparing chatbot responses with and without retrieved context.
+### Integrated TXT mode
 
-### Development Approach
+Open the dashboard at `http://127.0.0.1:5000/` and choose **AI & ML knowledge base**.
+- **Search Top-5:** ranks the reviewed corpus by TF-IDF cosine similarity without requiring a PDF or a model for an English question.
+- **Ask with Top-3:** generates structured facts from up to three positive-score hits, validates citation entailment and question relevance, and returns document IDs, titles and source links.
+- Arabic queries use local English translation for the English TXT corpus; answers are requested in the question language.
+- No-overlap queries return no context; zero-score documents are not supplied for generation. The original benchmark ranking and labels are unchanged.
 
-The team will implement these components incrementally, test them independently, and integrate them into the existing Smart-RAG-V2 platform.
+### TXT API
 
-The final goal is a unified application supporting both PDF-based semantic retrieval and TXT-based Information Retrieval.
+- `POST /api/txt/search` with JSON `{"question":"What is Machine Learning?"}`: ranked results (up to five positive-score documents).
+- `POST /api/txt/ask` with the same JSON: ranked results, context document IDs, verified facts with document citations, and status.
+- The existing `POST /api/ask` PDF API remains unchanged.
+
+### Evaluation and verification
+
+The frozen 10-question evaluation yields Precision@5 = 0.4200 (21/50 judged relevant),
+Hit@5 = 10/10 and Hit@1 = 8/10 under Yazan's original selective relevance labels.
+The paired free-text experiment completed 20/20 requests; its manually reviewed
+results and limitations are in `Evaluation/txt_phase2/EVALUATION_REPORT.md`.
+Do not interpret retrieval Hit@5 as answer accuracy.
+
+Run from the repository root:
+
+```powershell
+& ".\.venv\Scripts\python.exe" -m pytest -q
+& ".\.venv\Scripts\python.exe" Evaluation/txt_phase2/evaluate_retrieval.py
+& ".\.venv\Scripts\python.exe" Evaluation/verify_unified_live.py
+```
+
+Real model verification requires Ollama and the installed models. PDF mode also
+requires the configured PostgreSQL database and embedding model. By default all
+generation and validation services use qwen2.5:3b when no model configuration is
+provided. The recommended local demo profile in `.env.example` was verified on
+the project machine on 5 December 2026. It uses qwen2.5:3b for PDF generation,
+qwen2.5:7b for TXT generation and relevance, and qwen3:4b for citation validation
+with thinking disabled. Install all three models before running that profile.
+
+The final run passed 270/270 automated tests and 20/20 live functional checks.
+The manual review found nine complete core answers and one partial answer among
+the ten English TXT questions. See [Integrated acceptance report](Evaluation/UNIFIED_ACCEPTANCE_REPORT.md)
+for evidence, browser checks, and known limitations. These checks do not establish
+100% factual accuracy.

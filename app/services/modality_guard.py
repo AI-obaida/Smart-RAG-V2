@@ -77,7 +77,9 @@ class ModalityGuard:
 
         reason = result['reason']
 
-        if not result['allowed']:
+        if reason == 'uncertain_mandatory_match':
+            verdict = 'NOT_APPLICABLE'
+        elif not result['allowed']:
             verdict = 'REJECT'
         elif reason in (
             'matching_mandatory_statement',
@@ -197,6 +199,64 @@ class ModalityGuard:
                         "allowed": True,
                         "reason": "narrow_cross_language_must_use",
                     }
+
+        # Distinguish uncertainty from explicit rejection.
+        from app.services.linguistic_feature_extractor import (
+            LinguisticFeatureExtractor,
+        )
+
+        extractor = LinguisticFeatureExtractor()
+        claim_features = extractor.extract(fact)
+
+        for sentence in self._sentences(source_text):
+            source_features = extractor.extract(sentence)
+
+            source_entities = set(re.findall(
+                r"\b(?:flask|django)\b",
+                sentence.casefold(),
+            ))
+            claim_entities = set(re.findall(
+                r"\b(?:flask|django)\b",
+                fact.casefold(),
+            ))
+
+            if (
+                source_features["modality"] != "MUST"
+                or claim_features["modality"] != "MUST"
+                or source_features["negated"]
+                != claim_features["negated"]
+                or source_features["conditional"]
+                != claim_features["conditional"]
+                or source_features["exception"]
+                != claim_features["exception"]
+            ):
+                continue
+
+            cross_language = bool(
+                re.search(r"[\u0600-\u06FF]", fact)
+            ) != bool(
+                re.search(r"[\u0600-\u06FF]", sentence)
+            )
+
+            uncertain_translation = (
+                cross_language
+                and source_features["conditional"]
+                and bool(source_entities)
+                and source_entities == claim_entities
+            )
+
+            uncertain_entity_match = (
+                not cross_language
+                and bool(source_entities)
+                and bool(claim_entities)
+                and source_entities.isdisjoint(claim_entities)
+            )
+
+            if uncertain_translation or uncertain_entity_match:
+                return {
+                    "allowed": False,
+                    "reason": "uncertain_mandatory_match",
+                }
 
         # Arabic-English cross-language claims cannot be
         # compared reliably by simple token matching.

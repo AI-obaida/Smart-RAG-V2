@@ -1,0 +1,11 @@
+﻿question_id,question,top5_docs,relevant_docs,relevant_found_in_top5,relevant_count_in_top5,precision_at_5
+Q01,What is Artificial Intelligence (AI)?,Doc_07;Doc_02;Doc_01;Doc_09;Doc_03,Doc_01;Doc_02,Doc_02;Doc_01,2,0.40
+Q02,What is Machine Learning?,Doc_07;Doc_04;Doc_19;Doc_08;Doc_10,Doc_04,Doc_04,1,0.20
+Q03,What is the difference between AI and Machine Learning?,Doc_07;Doc_03;Doc_09;Doc_01;Doc_08,Doc_07,Doc_07,1,0.20
+Q04,What is Deep Learning?,Doc_10;Doc_11;Doc_12;Doc_25;Doc_07,Doc_10;Doc_11,Doc_10;Doc_11,2,0.40
+Q05,What is a Neural Network?,Doc_13;Doc_15;Doc_14;Doc_10;Doc_27,Doc_13;Doc_14;Doc_15,Doc_13;Doc_15;Doc_14,3,0.60
+Q06,What is Supervised Learning?,Doc_16;Doc_19;Doc_18;Doc_17;Doc_11,Doc_16;Doc_17;Doc_18,Doc_16;Doc_18;Doc_17,3,0.60
+Q07,What is Unsupervised Learning?,Doc_19;Doc_21;Doc_20;Doc_07;Doc_10,Doc_19;Doc_20;Doc_21,Doc_19;Doc_21;Doc_20,3,0.60
+Q08,What is the difference between classification and regression?,Doc_24;Doc_22;Doc_23;Doc_17;Doc_14,Doc_22;Doc_23;Doc_24,Doc_24;Doc_22;Doc_23,3,0.60
+Q09,What is overfitting in Machine Learning?,Doc_25;Doc_07;Doc_04;Doc_11;Doc_19,Doc_25;Doc_27,Doc_25,1,0.20
+Q10,What is the purpose of training and testing datasets?,Doc_29;Doc_30;Doc_27;Doc_28;Doc_05,Doc_28;Doc_29,Doc_29;Doc_28,2,0.40

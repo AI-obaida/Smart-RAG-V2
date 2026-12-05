@@ -7,6 +7,7 @@ from sqlalchemy.exc import SQLAlchemyError
 from app import db
 from app.models import Document
 from app.services.structured_rag_service import StructuredRAGService
+from app.services.structured_llm_service import StructuredLLMService
 from app.services.citation_entailment_validator import CitationEntailmentValidator
 from app.services.question_relevance_guard import QuestionRelevanceGuard
 
@@ -21,6 +22,23 @@ def get_embedding_model():
     return SentenceTransformer(
         "intfloat/multilingual-e5-small",
         device="cpu",
+    )
+
+
+def _thinking_options(config_key):
+    value = current_app.config[config_key]
+
+    if value == "default":
+        return {}
+
+    if value == "false":
+        return {"think": False}
+
+    if value == "true":
+        return {"think": True}
+
+    raise ValueError(
+        f"Invalid thinking configuration: {config_key}"
     )
 
 
@@ -77,11 +95,16 @@ def ask_pdf():
 
         service = StructuredRAGService(
             embedding_model=model,
+            llm_service=StructuredLLMService(
+                model=current_app.config["RAG_GENERATION_MODEL"],
+            ),
             citation_validator=CitationEntailmentValidator(
-                model="qwen2.5:3b",
+                model=current_app.config["RAG_CITATION_MODEL"],
+                **_thinking_options("RAG_CITATION_THINK"),
             ),
             relevance_guard=QuestionRelevanceGuard(
-                model="qwen2.5:3b",
+                model=current_app.config["RAG_RELEVANCE_MODEL"],
+                **_thinking_options("RAG_RELEVANCE_THINK"),
             ),
         )
 

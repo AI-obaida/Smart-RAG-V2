@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Smart RAG PDF QA</title>
+    <title>Smart RAG V2 | PDF &amp; TXT</title>
     <link
         href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
         rel="stylesheet"
@@ -247,6 +247,44 @@ main #answerResult {
     }
 }
 
+
+/* Both modes occupy the full dashboard width. Preserve the PDF grid. */
+main .card-body > .btn-group,
+main #pdfPanel,
+main #txtPanel {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+main #pdfPanel:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+main #pdfPanel > p { grid-column: 1 / -1; margin-bottom: 0; }
+main #pdfPanel > hr { display: none; }
+main #pdfPanel > #uploadForm { grid-row: 2; }
+main #pdfPanel > section[aria-labelledby="documentsHeading"] { grid-row: 2 / span 2; }
+main #pdfPanel > #result { grid-row: 3; }
+main #pdfPanel > section[aria-labelledby="qaHeading"] { grid-row: 4; }
+main #txtPanel {
+    border: 1px solid #334155;
+    border-radius: 18px;
+    padding: 24px;
+    background: rgba(11, 16, 32, 0.5);
+    overflow-wrap: anywhere;
+}
+main #txtPanel a { color: #93c5fd; }
+@media (max-width: 767px) {
+    main #pdfPanel:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+    main #pdfPanel > #uploadForm,
+    main #pdfPanel > #result,
+    main #pdfPanel > section[aria-labelledby="documentsHeading"],
+    main #pdfPanel > section[aria-labelledby="qaHeading"] {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    main #txtPanel { padding: 18px; }
+}
 </style>
 
 </head>
@@ -256,7 +294,13 @@ main #answerResult {
             <div class="col-lg-8">
                 <div class="card shadow-sm">
                     <div class="card-body p-4">
-                        <h1 class="h3 mb-3">Smart RAG PDF QA</h1>
+                        <h1 class="h3 mb-3">Smart RAG V2</h1>
+                        <p class="text-muted">Unified information retrieval and grounded answers</p>
+                        <div class="btn-group mb-4 w-100" role="group" aria-label="Knowledge source">
+                            <button id="pdfMode" type="button" class="btn btn-primary" aria-pressed="true">PDF documents</button>
+                            <button id="txtMode" type="button" class="btn btn-outline-primary" aria-pressed="false">AI &amp; ML knowledge base</button>
+                        </div>
+                        <div id="pdfPanel">
 
                         <p class="text-muted">
                             Upload a PDF document to begin processing.
@@ -362,6 +406,21 @@ main #answerResult {
                                 role="status"
                                 aria-live="polite"
                             ></div>
+                        </section>
+                        </div>
+                        <section id="txtPanel" hidden aria-labelledby="txtHeading">
+                            <h2 class="h5" id="txtHeading">AI &amp; ML knowledge base</h2>
+                            <p class="text-muted">Search 30 reviewed TXT documents using TF-IDF, or generate a source-checked answer from the top three matching documents. English or Arabic questions are accepted; Arabic is translated for lexical retrieval.</p>
+                            <form id="txtForm">
+                                <label for="txtQuestion" class="form-label">Your question</label>
+                                <textarea id="txtQuestion" class="form-control mb-3" rows="3" maxlength="2000" placeholder="What is Machine Learning?" required dir="auto"></textarea>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <button id="txtSearch" type="submit" class="btn btn-primary" value="search">Search Top-5</button>
+                                    <button id="txtAsk" type="submit" class="btn btn-success" value="ask">Ask with Top-3</button>
+                                </div>
+                            </form>
+                            <div id="txtAnswer" class="mt-4" role="status" aria-live="polite"></div>
+                            <div id="txtResults" class="mt-4"></div>
                         </section>
                     </div>
                 </div>
@@ -677,6 +736,110 @@ main #answerResult {
             } finally {
                 uploadButton.disabled = false;
                 uploadButton.textContent = "Upload PDF";
+            }
+        });
+
+        // TXT mode is independent of upload/database and never displays fake page numbers.
+        const pdfMode = document.getElementById("pdfMode");
+        const txtMode = document.getElementById("txtMode");
+        const pdfPanel = document.getElementById("pdfPanel");
+        const txtPanel = document.getElementById("txtPanel");
+        function selectMode(isTxt) {
+            pdfPanel.hidden = isTxt;
+            txtPanel.hidden = !isTxt;
+            pdfMode.className = "btn " + (isTxt ? "btn-outline-primary" : "btn-primary");
+            txtMode.className = "btn " + (isTxt ? "btn-primary" : "btn-outline-primary");
+            pdfMode.setAttribute("aria-pressed", String(!isTxt));
+            txtMode.setAttribute("aria-pressed", String(isTxt));
+        }
+        pdfMode.addEventListener("click", () => selectMode(false));
+        txtMode.addEventListener("click", () => selectMode(true));
+
+        const txtForm = document.getElementById("txtForm");
+        const txtQuestion = document.getElementById("txtQuestion");
+        const txtSearch = document.getElementById("txtSearch");
+        const txtAsk = document.getElementById("txtAsk");
+        const txtAnswer = document.getElementById("txtAnswer");
+        const txtResults = document.getElementById("txtResults");
+
+        function txtElement(tag, text, className) {
+            const node = document.createElement(tag);
+            node.textContent = text;
+            if (className) node.className = className;
+            return node;
+        }
+        function addSourceLinks(container, item) {
+            for (const raw of item.source_urls || []) {
+                let url;
+                try { url = new URL(raw); } catch { continue; }
+                if (!["https:", "http:"].includes(url.protocol)) continue;
+                const link = txtElement("a", "Source ↗", "d-inline-block me-3");
+                link.href = url.href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.title = url.href;
+                container.appendChild(link);
+            }
+        }
+        function renderTxt(data, mode) {
+            txtAnswer.replaceChildren();
+            txtResults.replaceChildren();
+            if (data.search_question !== data.question) {
+                txtAnswer.appendChild(txtElement("p", "Search translation: " + data.search_question, "text-muted"));
+            }
+            if (mode === "ask") {
+                txtAnswer.appendChild(txtElement("h3", "Answer with document citations", "h6"));
+                if (!data.items.length) {
+                    txtAnswer.appendChild(txtElement("p", "No sufficiently supported answer was found.", "alert alert-warning"));
+                }
+                for (const item of data.items) {
+                    const entry = txtElement("div", "", "list-group-item mb-2 rounded");
+                    const fact = txtElement("p", item.fact, "mb-1");
+                    fact.dir = "auto";
+                    entry.appendChild(fact);
+                    entry.appendChild(txtElement("small", item.doc_id + " · " + item.title + " · " + item.source_name, "d-block text-muted"));
+                    addSourceLinks(entry, item);
+                    txtAnswer.appendChild(entry);
+                }
+            }
+            txtResults.appendChild(txtElement("h3", "TF-IDF ranked documents (" + data.results.length + "/5)", "h6"));
+            if (!data.results.length) {
+                txtResults.appendChild(txtElement("p", "No matching terms in the knowledge base.", "alert alert-warning"));
+            }
+            for (const hit of data.results) {
+                const entry = txtElement("div", "", "list-group-item mb-2 rounded");
+                entry.appendChild(txtElement("h4", "#" + hit.rank + " · " + hit.doc_id + " · " + hit.title, "h6"));
+                const inContext = (data.context_doc_ids || []).includes(hit.doc_id);
+                entry.appendChild(txtElement("p", "TF-IDF score: " + hit.score.toFixed(4) + (inContext ? " · Top-3 context" : ""), "text-muted small mb-1"));
+                const details = document.createElement("details");
+                details.appendChild(txtElement("summary", "Read retrieved text"));
+                details.appendChild(txtElement("p", hit.text, "mt-2"));
+                entry.appendChild(details);
+                entry.appendChild(txtElement("small", hit.source_name, "d-block text-muted"));
+                addSourceLinks(entry, hit);
+                txtResults.appendChild(entry);
+            }
+        }
+        txtForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const mode = event.submitter && event.submitter.value === "search" ? "search" : "ask";
+            const question = txtQuestion.value.trim();
+            if (!question) return;
+            txtSearch.disabled = txtAsk.disabled = txtQuestion.disabled = true;
+            txtResults.replaceChildren();
+            txtAnswer.replaceChildren(txtElement("p", mode === "search" ? "Searching knowledge base..." : "Retrieving documents and checking citations...", "alert alert-info"));
+            try {
+                const response = await fetch("/api/txt/" + mode, {
+                    method: "POST", headers: {"Content-Type": "application/json"},
+                    body: JSON.stringify({question})
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || "TXT request failed");
+                renderTxt(data, mode);
+            } catch (error) {
+                txtAnswer.replaceChildren(txtElement("p", error.message || "TXT request failed", "alert alert-danger"));
+            } finally {
+                txtSearch.disabled = txtAsk.disabled = txtQuestion.disabled = false;
             }
         });
     </script>
