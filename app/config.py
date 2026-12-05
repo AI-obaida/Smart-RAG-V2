@@ -14,6 +14,30 @@ class Config:
     UPLOAD_FOLDER = os.environ.get("UPLOAD_FOLDER", "uploads")
 
 
+    RAG_GENERATION_MODEL = os.environ.get(
+        "RAG_GENERATION_MODEL", "qwen2.5:3b"
+    )
+
+    # Optional independent TXT model; PDF keeps RAG_GENERATION_MODEL.
+    RAG_TXT_GENERATION_MODEL = os.environ.get("RAG_TXT_GENERATION_MODEL", "").strip()
+
+    RAG_CITATION_MODEL = os.environ.get(
+        "RAG_CITATION_MODEL", "qwen2.5:3b"
+    )
+
+    RAG_RELEVANCE_MODEL = os.environ.get(
+        "RAG_RELEVANCE_MODEL", "qwen2.5:3b"
+    )
+
+    RAG_CITATION_THINK = os.environ.get(
+        "RAG_CITATION_THINK", "default"
+    ).strip().lower()
+
+    RAG_RELEVANCE_THINK = os.environ.get(
+        "RAG_RELEVANCE_THINK", "default"
+    ).strip().lower()
+
+
 class DevelopmentConfig(Config):
     DEBUG = True
 

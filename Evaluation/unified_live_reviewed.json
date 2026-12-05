@@ -1,0 +1,742 @@
+{
+  "raw_sha256": "7e2ccb4d6e95cc107a6eb693dd754035ce4fd104d490988bf3b38401304674fc",
+  "scope": "Selected evidence from the user-supplied final live run; full retrieved text and local PDF document ID omitted.",
+  "cases": [
+    {
+      "question_id": "Q01",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is Artificial Intelligence (AI)?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_07",
+        "Doc_02",
+        "Doc_01"
+      ],
+      "source_count": 3,
+      "rejected_count": 3,
+      "items": [
+        {
+          "fact": "Artificial Intelligence (AI) refers to the simulation of human intelligence processes by computer systems and machines.",
+          "doc_id": "Doc_01",
+          "title": "Introduction to Artificial Intelligence",
+          "source_urls": [
+            "https://www.ibm.com/think/topics/artificial-intelligence",
+            "https://www.ibm.com/think/topics/history-of-artificial-intelligence"
+          ]
+        },
+        {
+          "fact": "AI encompasses multiple subfields such as machine learning, deep learning, computer vision, robotics, and natural language processing.",
+          "doc_id": "Doc_01",
+          "title": "Introduction to Artificial Intelligence",
+          "source_urls": [
+            "https://www.ibm.com/think/topics/artificial-intelligence",
+            "https://www.ibm.com/think/topics/history-of-artificial-intelligence"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_07",
+          "rank": 1,
+          "score": 0.5282345890141218
+        },
+        {
+          "doc_id": "Doc_02",
+          "rank": 2,
+          "score": 0.5176060713481007
+        },
+        {
+          "doc_id": "Doc_01",
+          "rank": 3,
+          "score": 0.3737394307055818
+        },
+        {
+          "doc_id": "Doc_09",
+          "rank": 4,
+          "score": 0.2464674993202723
+        },
+        {
+          "doc_id": "Doc_03",
+          "rank": 5,
+          "score": 0.2429178633362191
+        }
+      ]
+    },
+    {
+      "question_id": "Q02",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is Machine Learning?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_07",
+        "Doc_04",
+        "Doc_19"
+      ],
+      "source_count": 3,
+      "rejected_count": 0,
+      "items": [
+        {
+          "fact": "Machine Learning is a core subfield of artificial intelligence that enables computer systems to automatically learn patterns and improve performance from experience without being explicitly programmed with hard-coded rules.",
+          "doc_id": "Doc_04",
+          "title": "Introduction to Machine Learning",
+          "source_urls": [
+            "https://developers.google.com/static/machine-learning/intro-to-ml/"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_07",
+          "rank": 1,
+          "score": 0.34321055468313727
+        },
+        {
+          "doc_id": "Doc_04",
+          "rank": 2,
+          "score": 0.2955486040633982
+        },
+        {
+          "doc_id": "Doc_19",
+          "rank": 3,
+          "score": 0.20269617055637568
+        },
+        {
+          "doc_id": "Doc_08",
+          "rank": 4,
+          "score": 0.19786029112714662
+        },
+        {
+          "doc_id": "Doc_10",
+          "rank": 5,
+          "score": 0.192957002453187
+        }
+      ]
+    },
+    {
+      "question_id": "Q03",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is the difference between AI and Machine Learning?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_07",
+        "Doc_03",
+        "Doc_09"
+      ],
+      "source_count": 3,
+      "rejected_count": 0,
+      "items": [
+        {
+          "fact": "Artificial Intelligence (AI) is a broad field that includes various techniques and systems enabling computers to mimic human intelligence, while Machine Learning (ML) is a specialized subset of AI focusing on algorithms that learn from data.",
+          "doc_id": "Doc_07",
+          "title": "Relationship Between AI and Machine Learning",
+          "source_urls": [
+            "https://www.ibm.com/think/topics/artificial-intelligence",
+            "https://developers.google.com/static/machine-learning/intro-to-ml/"
+          ]
+        },
+        {
+          "fact": "Machine Learning emerged as a dominant paradigm within AI because it allowed for the creation of systems that could learn from data, overcoming the limitations of hand-crafted rule-based systems.",
+          "doc_id": "Doc_07",
+          "title": "Relationship Between AI and Machine Learning",
+          "source_urls": [
+            "https://www.ibm.com/think/topics/artificial-intelligence",
+            "https://developers.google.com/static/machine-learning/intro-to-ml/"
+          ]
+        },
+        {
+          "fact": "AI and ML often work together in modern systems, with ML providing the data-driven learning mechanism and AI applying rule-based logic and decision-making policies.",
+          "doc_id": "Doc_09",
+          "title": "Historical Development of AI and Machine Learning",
+          "source_urls": [
+            "https://www.ibm.com/think/topics/history-of-artificial-intelligence",
+            "https://www.ibm.com/think/topics/evolution-of-ai-agents"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_07",
+          "rank": 1,
+          "score": 0.406634040915663
+        },
+        {
+          "doc_id": "Doc_03",
+          "rank": 2,
+          "score": 0.3472569643201776
+        },
+        {
+          "doc_id": "Doc_09",
+          "rank": 3,
+          "score": 0.34420055462800925
+        },
+        {
+          "doc_id": "Doc_01",
+          "rank": 4,
+          "score": 0.2298374219410986
+        },
+        {
+          "doc_id": "Doc_08",
+          "rank": 5,
+          "score": 0.22542900451197884
+        }
+      ]
+    },
+    {
+      "question_id": "Q04",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is Deep Learning?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_10",
+        "Doc_11",
+        "Doc_12"
+      ],
+      "source_count": 3,
+      "rejected_count": 3,
+      "items": [
+        {
+          "fact": "Deep Learning is a specialized subfield of machine learning inspired by the human brain, using multi-layered artificial neural networks to model complex patterns in large datasets.",
+          "doc_id": "Doc_10",
+          "title": "Introduction to Deep Learning",
+          "source_urls": [
+            "https://pytorch.org/tutorials/beginner/basics/intro.html",
+            "https://developers.google.com/machine-learning/crash-course"
+          ]
+        },
+        {
+          "fact": "Deep Learning models automatically learn hierarchical representations of data directly from raw inputs, unlike traditional machine learning algorithms that require manual feature engineering.",
+          "doc_id": "Doc_10",
+          "title": "Introduction to Deep Learning",
+          "source_urls": [
+            "https://pytorch.org/tutorials/beginner/basics/intro.html",
+            "https://developers.google.com/machine-learning/crash-course"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_10",
+          "rank": 1,
+          "score": 0.392022343769819
+        },
+        {
+          "doc_id": "Doc_11",
+          "rank": 2,
+          "score": 0.30356109978387724
+        },
+        {
+          "doc_id": "Doc_12",
+          "rank": 3,
+          "score": 0.2805680177942813
+        },
+        {
+          "doc_id": "Doc_25",
+          "rank": 4,
+          "score": 0.1025621658427989
+        },
+        {
+          "doc_id": "Doc_07",
+          "rank": 5,
+          "score": 0.09597249755317266
+        }
+      ]
+    },
+    {
+      "question_id": "Q05",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is a Neural Network?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_13",
+        "Doc_15",
+        "Doc_14"
+      ],
+      "source_count": 3,
+      "rejected_count": 0,
+      "items": [
+        {
+          "fact": "A Neural Network is a computational model inspired by biological neural networks in animal brains, designed to recognize patterns and approximate complex mathematical functions.",
+          "doc_id": "Doc_13",
+          "title": "Artificial Neurons and Activation Functions",
+          "source_urls": [
+            "https://pytorch.org/tutorials/beginner/basics/buildmodel_tutorial.html"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_13",
+          "rank": 1,
+          "score": 0.2718126645758078
+        },
+        {
+          "doc_id": "Doc_15",
+          "rank": 2,
+          "score": 0.2589441391567908
+        },
+        {
+          "doc_id": "Doc_14",
+          "rank": 3,
+          "score": 0.1870636284161709
+        },
+        {
+          "doc_id": "Doc_10",
+          "rank": 4,
+          "score": 0.12221313976093727
+        },
+        {
+          "doc_id": "Doc_27",
+          "rank": 5,
+          "score": 0.08785162387058039
+        }
+      ]
+    },
+    {
+      "question_id": "Q06",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is Supervised Learning?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_16",
+        "Doc_19",
+        "Doc_18"
+      ],
+      "source_count": 3,
+      "rejected_count": 0,
+      "items": [
+        {
+          "fact": "Supervised Learning is a machine learning paradigm where an algorithm learns from a labeled training dataset to predict output labels for new input data.",
+          "doc_id": "Doc_16",
+          "title": "Supervised Learning Fundamentals",
+          "source_urls": [
+            "https://scikit-learn.org/stable/supervised_learning.html"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_16",
+          "rank": 1,
+          "score": 0.31346117872695345
+        },
+        {
+          "doc_id": "Doc_19",
+          "rank": 2,
+          "score": 0.22113435970065304
+        },
+        {
+          "doc_id": "Doc_18",
+          "rank": 3,
+          "score": 0.1967213452844301
+        },
+        {
+          "doc_id": "Doc_17",
+          "rank": 4,
+          "score": 0.141679097973558
+        },
+        {
+          "doc_id": "Doc_11",
+          "rank": 5,
+          "score": 0.11256194089452062
+        }
+      ]
+    },
+    {
+      "question_id": "Q07",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is Unsupervised Learning?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_19",
+        "Doc_21",
+        "Doc_20"
+      ],
+      "source_count": 3,
+      "rejected_count": 1,
+      "items": [
+        {
+          "fact": "Unsupervised Learning is a machine learning paradigm that discovers hidden patterns and intrinsic structures within unlabeled datasets.",
+          "doc_id": "Doc_19",
+          "title": "Unsupervised Learning Fundamentals",
+          "source_urls": [
+            "https://scikit-learn.org/stable/unsupervised_learning.html"
+          ]
+        },
+        {
+          "fact": "Unsupervised Learning operates without human-provided annotations or ground-truth categories, making it valuable for exploratory data analysis and customer segmentation.",
+          "doc_id": "Doc_19",
+          "title": "Unsupervised Learning Fundamentals",
+          "source_urls": [
+            "https://scikit-learn.org/stable/unsupervised_learning.html"
+          ]
+        },
+        {
+          "fact": "Unsupervised Learning algorithms can be categorized into clustering, dimensionality reduction, and association rule mining.",
+          "doc_id": "Doc_20",
+          "title": "Clustering and Dimensionality Reduction",
+          "source_urls": [
+            "https://scikit-learn.org/stable/unsupervised_learning.html",
+            "https://scikit-learn.org/stable/modules/unsupervised_reduction.html",
+            "https://www.ibm.com/think/topics/apriori-algorithm"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_19",
+          "rank": 1,
+          "score": 0.431077822269548
+        },
+        {
+          "doc_id": "Doc_21",
+          "rank": 2,
+          "score": 0.28020746061176155
+        },
+        {
+          "doc_id": "Doc_20",
+          "rank": 3,
+          "score": 0.09212234277492315
+        },
+        {
+          "doc_id": "Doc_07",
+          "rank": 4,
+          "score": 0.08071384270507337
+        },
+        {
+          "doc_id": "Doc_10",
+          "rank": 5,
+          "score": 0.07470137096048499
+        }
+      ]
+    },
+    {
+      "question_id": "Q08",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is the difference between classification and regression?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_24",
+        "Doc_22",
+        "Doc_23"
+      ],
+      "source_count": 3,
+      "rejected_count": 0,
+      "items": [
+        {
+          "fact": "Classification predicts discrete, categorical class labels from a predefined finite set of options, while regression predicts continuous, numerical quantities that can take any real value within a range.",
+          "doc_id": "Doc_22",
+          "title": "Classification and Regression",
+          "source_urls": [
+            "https://scikit-learn.org/stable/supervised_learning.html",
+            "https://developers.google.com/machine-learning/crash-course/classification"
+          ]
+        },
+        {
+          "fact": "Classification models use loss functions like binary or categorical cross-entropy, while regression models use loss functions such as Mean Squared Error (MSE) or Mean Absolute Error (MAE).",
+          "doc_id": "Doc_23",
+          "title": "Loss Functions and Metrics for Classification and Regression",
+          "source_urls": [
+            "https://scikit-learn.org/stable/modules/model_evaluation.html",
+            "https://developers.google.com/machine-learning/crash-course/classification"
+          ]
+        },
+        {
+          "fact": "Classification performance is evaluated using metrics like Accuracy, Precision, Recall, F1-Score, and Area Under the ROC Curve (AUC-ROC), whereas regression quality is commonly evaluated using Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and the Coefficient of Determination (R-squared).",
+          "doc_id": "Doc_23",
+          "title": "Loss Functions and Metrics for Classification and Regression",
+          "source_urls": [
+            "https://scikit-learn.org/stable/modules/model_evaluation.html",
+            "https://developers.google.com/machine-learning/crash-course/classification"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_24",
+          "rank": 1,
+          "score": 0.41038730627700376
+        },
+        {
+          "doc_id": "Doc_22",
+          "rank": 2,
+          "score": 0.3347500550740526
+        },
+        {
+          "doc_id": "Doc_23",
+          "rank": 3,
+          "score": 0.2688134802476284
+        },
+        {
+          "doc_id": "Doc_17",
+          "rank": 4,
+          "score": 0.12144338013324255
+        },
+        {
+          "doc_id": "Doc_14",
+          "rank": 5,
+          "score": 0.11381450207480909
+        }
+      ]
+    },
+    {
+      "question_id": "Q09",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is overfitting in Machine Learning?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_25",
+        "Doc_07",
+        "Doc_04"
+      ],
+      "source_count": 3,
+      "rejected_count": 0,
+      "items": [
+        {
+          "fact": "Overfitting occurs when a model learns the training data too closely, capturing noise and random fluctuations rather than the underlying pattern.",
+          "doc_id": "Doc_25",
+          "title": "Understanding Overfitting",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+          ]
+        },
+        {
+          "fact": "An overfitted model performs exceptionally well on the training data but poorly on new, unseen data.",
+          "doc_id": "Doc_25",
+          "title": "Understanding Overfitting",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+          ]
+        },
+        {
+          "fact": "Overfitting typically arises when a model's complexity is excessively high relative to the training dataset size and noise level.",
+          "doc_id": "Doc_25",
+          "title": "Understanding Overfitting",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_25",
+          "rank": 1,
+          "score": 0.27492839547373205
+        },
+        {
+          "doc_id": "Doc_07",
+          "rank": 2,
+          "score": 0.1957104775717488
+        },
+        {
+          "doc_id": "Doc_04",
+          "rank": 3,
+          "score": 0.16853199197301166
+        },
+        {
+          "doc_id": "Doc_11",
+          "rank": 4,
+          "score": 0.12272749861676996
+        },
+        {
+          "doc_id": "Doc_19",
+          "rank": 5,
+          "score": 0.11558433678759472
+        }
+      ]
+    },
+    {
+      "question_id": "Q10",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What is the purpose of training and testing datasets?",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_29",
+        "Doc_30",
+        "Doc_27"
+      ],
+      "source_count": 3,
+      "rejected_count": 0,
+      "items": [
+        {
+          "fact": "The purpose of the testing dataset is to serve as an unbiased final evaluation benchmark after all model selection and hyperparameter tuning decisions are finalized.",
+          "doc_id": "Doc_29",
+          "title": "Training, Validation, Test Sets and Cross-Validation",
+          "source_urls": [
+            "https://developers.google.com/machine-learning/crash-course/overfitting/dividing-datasets",
+            "https://scikit-learn.org/stable/modules/cross_validation.html"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_29",
+          "rank": 1,
+          "score": 0.32001328172010324
+        },
+        {
+          "doc_id": "Doc_30",
+          "rank": 2,
+          "score": 0.1819082163369948
+        },
+        {
+          "doc_id": "Doc_27",
+          "rank": 3,
+          "score": 0.11327282515499616
+        },
+        {
+          "doc_id": "Doc_28",
+          "rank": 4,
+          "score": 0.11208579568789825
+        },
+        {
+          "doc_id": "Doc_05",
+          "rank": 5,
+          "score": 0.0794992969225093
+        }
+      ]
+    },
+    {
+      "question_id": "AR01",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "ما هو التعلم العميق؟",
+      "status": "answered",
+      "model": "qwen2.5:7b",
+      "context_doc_ids": [
+        "Doc_10",
+        "Doc_11",
+        "Doc_12"
+      ],
+      "source_count": 3,
+      "rejected_count": 0,
+      "items": [
+        {
+          "fact": "التعلم العميق هو فرع متخصص من تعلم الآلة يلهمه بنية ووظائف الدماغ البشري ويستخدم شبكات عصبية صناعية متعددة الطبقات لنموذج الأنماط المعقدة في البيانات الكبيرة.",
+          "doc_id": "Doc_10",
+          "title": "Introduction to Deep Learning",
+          "source_urls": [
+            "https://pytorch.org/tutorials/beginner/basics/intro.html",
+            "https://developers.google.com/machine-learning/crash-course"
+          ]
+        }
+      ],
+      "ranked_docs": [
+        {
+          "doc_id": "Doc_10",
+          "rank": 1,
+          "score": 0.392022343769819
+        },
+        {
+          "doc_id": "Doc_11",
+          "rank": 2,
+          "score": 0.30356109978387724
+        },
+        {
+          "doc_id": "Doc_12",
+          "rank": 3,
+          "score": 0.2805680177942813
+        },
+        {
+          "doc_id": "Doc_25",
+          "rank": 4,
+          "score": 0.1025621658427989
+        },
+        {
+          "doc_id": "Doc_07",
+          "rank": 5,
+          "score": 0.09597249755317266
+        }
+      ]
+    },
+    {
+      "question_id": "NO_CONTEXT",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "zxqqqqzzxx",
+      "status": "no_context",
+      "context_doc_ids": [],
+      "source_count": 0,
+      "rejected_count": 0,
+      "items": [],
+      "ranked_docs": []
+    },
+    {
+      "question_id": "CIT03",
+      "structural_pass": true,
+      "expected": "INSUFFICIENT",
+      "actual": "INSUFFICIENT"
+    },
+    {
+      "question_id": "CIT07",
+      "structural_pass": true,
+      "expected": "INSUFFICIENT",
+      "actual": "INSUFFICIENT"
+    },
+    {
+      "question_id": "CIT12",
+      "structural_pass": true,
+      "expected": "INSUFFICIENT",
+      "actual": "INSUFFICIENT"
+    },
+    {
+      "question_id": "CIT_AR_TERM",
+      "structural_pass": true,
+      "expected": "INSUFFICIENT",
+      "actual": "INSUFFICIENT"
+    },
+    {
+      "question_id": "CIT_AR_OK",
+      "structural_pass": true,
+      "expected": "SUPPORTED",
+      "actual": "SUPPORTED"
+    },
+    {
+      "question_id": "REL06",
+      "structural_pass": true,
+      "expected": "IRRELEVANT",
+      "actual": "IRRELEVANT"
+    },
+    {
+      "question_id": "REL07",
+      "structural_pass": true,
+      "expected": "RELEVANT",
+      "actual": "RELEVANT"
+    },
+    {
+      "question_id": "PDF01",
+      "http_status": 200,
+      "structural_pass": true,
+      "question": "What are the three types of machine learning algorithms?",
+      "status": "answered",
+      "model": "qwen2.5:3b",
+      "source_count": 3,
+      "items": [
+        {
+          "fact": "There are three types of machine learning algorithms: Supervised Learning, Unsupervised Learning, and Reinforcement Learning.",
+          "source_id": "S2",
+          "page_number": 4
+        }
+      ]
+    }
+  ]
+}

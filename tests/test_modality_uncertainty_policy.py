@@ -18,7 +18,7 @@ from app.services.modality_guard import ModalityGuard
             "Students must use Flask if they choose the Flask track.",
             "\u064a\u062c\u0628 \u0639\u0644\u0649 \u0627\u0644\u0637\u0644\u0627\u0628 "
             "\u0627\u0633\u062a\u062e\u062f\u0627\u0645 Flask.",
-            "NOT_APPLICABLE",
+            "REJECT",
         ),
         (
             "Students must use Flask.",

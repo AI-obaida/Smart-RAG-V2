@@ -1,4 +1,4 @@
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 
 import pytest
 
@@ -18,7 +18,9 @@ def make_service():
     return service, llm
 
 
-def test_successful_answer():
+@patch("app.services.structured_rag_service.SearchQueryTranslator")
+def test_successful_answer(translator):
+    translator.return_value.translate.return_value = "What are the requirements for Backend?"
     service, llm = make_service()
 
     service.rag.retrieve.return_value = [
@@ -76,7 +78,9 @@ def test_successful_answer():
     )
 
 
-def test_no_context():
+@patch("app.services.structured_rag_service.SearchQueryTranslator")
+def test_no_context(translator):
+    translator.return_value.translate.side_effect = ConnectionError("test offline")
     service, llm = make_service()
 
     service.rag.retrieve.return_value = []
@@ -94,7 +98,9 @@ def test_no_context():
     llm.generate.assert_not_called()
 
 
-def test_empty_generated_answer():
+@patch("app.services.structured_rag_service.SearchQueryTranslator")
+def test_empty_generated_answer(translator):
+    translator.return_value.translate.side_effect = ConnectionError("test offline")
     service, llm = make_service()
 
     service.rag.retrieve.return_value = [

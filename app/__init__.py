@@ -43,6 +43,8 @@ def create_app(config_name=None, test_config=None):
     app.register_blueprint(ask_bp)
     from app.endpoints.documents import documents_bp
     app.register_blueprint(documents_bp)
+    from app.endpoints.txt import txt_bp
+    app.register_blueprint(txt_bp)
 
     @app.get("/")
     def index():
