@@ -1,0 +1,442 @@
+{
+  "system_prompt": "Answer the question in English concisely. If document context is supplied, use only that context, and cite supporting document IDs in square brackets. If the supplied context is insufficient, say so. If no context is supplied, answer from general knowledge and do not invent citations.",
+  "model": "qwen2.5:3b",
+  "digest": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "ollama_version": "0.40.19",
+  "temperature": 0.0,
+  "seed": 42,
+  "num_ctx": 8192,
+  "num_predict": 512,
+  "runs": [
+    {
+      "question_id": "Q01",
+      "top3_docs": [
+        "Doc_07",
+        "Doc_02",
+        "Doc_01"
+      ],
+      "document_context": "[Doc_07] Relationship Between AI and Machine Learning\nThe relationship between Artificial Intelligence (AI) and Machine Learning (ML) is hierarchical, where Artificial Intelligence represents the broad overarching field and Machine Learning is a specialized subset within it. Artificial Intelligence encompasses any technique, algorithm, or system that enables computers to mimic human intelligence, including rule-based logic, search algorithms, knowledge graphs, robotics, and automated planning. A traditional chess program using hard-coded evaluation heuristics and minimax search trees qualifies as AI, even though it does not learn from past games. Machine Learning, by contrast, specifically focuses on algorithms that acquire knowledge and improve their performance autonomously by identifying statistical patterns in data. Therefore, while all machine learning systems are forms of artificial intelligence, not all artificial intelligence systems involve machine learning. Machine learning emerged as a dominant paradigm within AI because hand-crafting rules for complex perceptual tasks like speech recognition or image classification proved unscalable. By shifting the burden from manual rule programming to automated statistical learning from examples, machine learning unlocked modern breakthroughs across the broader AI landscape.\n\n[Doc_02] Types of Artificial Intelligence\nArtificial Intelligence systems are generally categorized into three theoretical levels based on their capability and scope: Artificial Narrow Intelligence (ANI), Artificial General Intelligence (AGI), and Artificial Superintelligence (ASI). Artificial Narrow Intelligence, also known as weak AI, represents all currently existing AI applications. ANI systems are designed to perform within a limited task or domain, such as playing chess, translating languages, filtering spam emails, or recognizing faces in images. Performance outside the intended domain is generally limited; transferring capabilities to substantially different tasks often requires additional training, adaptation, or a different model. In contrast, Artificial General Intelligence, or strong AI, refers to a hypothetical stage where a machine possesses human-level cognitive flexibility, enabling it to understand, learn, and apply intelligence across any intellectual task that a human can perform. Beyond AGI lies Artificial Superintelligence, a theoretical concept describing an intellect that surpasses human cognitive performance across all scientific, creative, and social domains. Understanding these distinctions is crucial in modern computer science, as most deployed AI systems today are specialized rather than generally intelligent.\n\n[Doc_01] Introduction to Artificial Intelligence\nArtificial Intelligence (AI) refers to the simulation of human intelligence processes by computer systems and machines. Founded as an academic discipline in 1956 at the Dartmouth Conference, AI aims to build systems capable of performing tasks that typically require human cognitive abilities. These tasks include visual perception, speech recognition, logical reasoning, decision-making, natural language understanding, and problem-solving. Early AI research focused heavily on symbolic reasoning, rule-based expert systems, and heuristic search algorithms, where programmers manually encoded explicit logical rules for computers to follow. Over subsequent decades, the field evolved significantly toward data-driven methodologies and statistical modeling. Today, artificial intelligence powers a vast array of modern technologies, ranging from virtual voice assistants and recommendation engines to autonomous vehicles and medical diagnostic tools. Rather than representing a single technology, AI serves as an overarching umbrella field encompassing multiple subfields, including machine learning, deep learning, computer vision, robotics, and natural language processing. Ultimately, the core objective of artificial intelligence is to enable machines to perceive their environment, process complex information, adapt to new inputs, and execute actions that maximize the likelihood of achieving specific goals efficiently and reliably.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:13.6367704Z",
+        "message": {
+          "role": "assistant",
+          "content": "Artificial Intelligence (AI) is a broad field of computer science that aims to build systems capable of performing tasks that typically require human cognitive abilities. It encompasses various subfields such as machine learning, deep learning, computer vision, robotics, and natural language processing. AI systems can perceive their environment, process complex information, adapt to new inputs, and execute actions to achieve specific goals efficiently and reliably. The document context provides a hierarchical relationship between AI and Machine Learning, where AI represents the broader field and Machine Learning is a specialized subset within it."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 5968300600,
+        "load_duration": 5194092800,
+        "prompt_eval_count": 762,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 250345000,
+        "eval_count": 109,
+        "eval_duration": 513159000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:14.0482768Z",
+        "message": {
+          "role": "assistant",
+          "content": "Artificial Intelligence (AI) refers to the simulation of human intelligence processes by machines, especially computer systems. These processes include learning (the capability of the system to improve its performance as it processes more data), reasoning (the ability to understand tasks and make decisions), and self-correction (the ability to correct errors in its reasoning)."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 386846100,
+        "load_duration": 12000200,
+        "prompt_eval_count": 83,
+        "prompt_eval_cached_count": 75,
+        "prompt_eval_duration": 76713000,
+        "eval_count": 67,
+        "eval_duration": 288286000
+      }
+    },
+    {
+      "question_id": "Q02",
+      "top3_docs": [
+        "Doc_07",
+        "Doc_04",
+        "Doc_19"
+      ],
+      "document_context": "[Doc_07] Relationship Between AI and Machine Learning\nThe relationship between Artificial Intelligence (AI) and Machine Learning (ML) is hierarchical, where Artificial Intelligence represents the broad overarching field and Machine Learning is a specialized subset within it. Artificial Intelligence encompasses any technique, algorithm, or system that enables computers to mimic human intelligence, including rule-based logic, search algorithms, knowledge graphs, robotics, and automated planning. A traditional chess program using hard-coded evaluation heuristics and minimax search trees qualifies as AI, even though it does not learn from past games. Machine Learning, by contrast, specifically focuses on algorithms that acquire knowledge and improve their performance autonomously by identifying statistical patterns in data. Therefore, while all machine learning systems are forms of artificial intelligence, not all artificial intelligence systems involve machine learning. Machine learning emerged as a dominant paradigm within AI because hand-crafting rules for complex perceptual tasks like speech recognition or image classification proved unscalable. By shifting the burden from manual rule programming to automated statistical learning from examples, machine learning unlocked modern breakthroughs across the broader AI landscape.\n\n[Doc_04] Introduction to Machine Learning\nMachine Learning (ML) is a core subfield of artificial intelligence that enables computer systems to automatically learn patterns and improve performance from experience without being explicitly programmed with hard-coded rules. Instead of relying on static conditional statements written by human developers, machine learning algorithms build mathematical models based on historical sample data, known as training data. During the learning process, the algorithm analyzes input features and adjusts internal parameters to minimize prediction errors. Once trained, the resulting model can make accurate predictions, classifications, or decisions when presented with new, previously unseen data. Machine learning excels in complex domains where writing explicit rules is impractical or impossible, such as fraud detection, medical image analysis, customer churn prediction, and natural language translation. The effectiveness of any machine learning solution depends heavily on the quality, relevance, and volume of the underlying data, as well as the choice of appropriate algorithms and evaluation metrics. By transforming raw data into actionable predictive models, machine learning serves as the primary engine driving contemporary data science and intelligent software applications.\n\n[Doc_19] Unsupervised Learning Fundamentals\nUnsupervised Learning is a machine learning paradigm in which algorithms analyze and discover hidden patterns, intrinsic structures, or natural groupings within datasets that contain no labeled target outputs. Unlike supervised learning, where a teacher signal guides the model toward known answers, unsupervised learning operates exclusively on raw input features without human-provided annotations or ground-truth categories. The primary goal is to explore the underlying probability distribution or geometric structure of the data to uncover meaningful relationships that might not be immediately apparent to human analysts. Because unlabeled data is abundant and inexpensive to collect across digital systems, unsupervised learning is invaluable for exploratory data analysis, customer segmentation, anomaly detection, and data compression. By organizing unstructured information into coherent representations, unsupervised algorithms also serve as powerful preprocessing steps that improve the efficiency and accuracy of downstream supervised machine learning pipelines.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:14.7064127Z",
+        "message": {
+          "role": "assistant",
+          "content": "Machine Learning is a subset of Artificial Intelligence that focuses on algorithms enabling computer systems to learn from and improve performance on data without being explicitly programmed with rules. It involves building mathematical models based on historical data to minimize prediction errors and make accurate predictions, classifications, or decisions on new, unseen data. Machine learning is particularly useful in complex domains where writing explicit rules is impractical or impossible, such as in fraud detection, medical image analysis, customer churn prediction, and natural language translation. The effectiveness of machine learning solutions depends on the quality, relevance, and volume of the underlying data, as well as the choice of appropriate algorithms and evaluation metrics."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 643598600,
+        "load_duration": 3498800,
+        "prompt_eval_count": 690,
+        "prompt_eval_cached_count": 67,
+        "prompt_eval_duration": 56168000,
+        "eval_count": 128,
+        "eval_duration": 575167000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:14.9365966Z",
+        "message": {
+          "role": "assistant",
+          "content": "Machine Learning is a subset of artificial intelligence that involves using algorithms to enable computers to improve their performance on a specific task through experience. It involves training models on data to make predictions or decisions without being explicitly programmed."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 207682800,
+        "load_duration": 2998800,
+        "prompt_eval_count": 81,
+        "prompt_eval_cached_count": 73,
+        "prompt_eval_duration": 10579000,
+        "eval_count": 43,
+        "eval_duration": 184349000
+      }
+    },
+    {
+      "question_id": "Q03",
+      "top3_docs": [
+        "Doc_07",
+        "Doc_03",
+        "Doc_09"
+      ],
+      "document_context": "[Doc_07] Relationship Between AI and Machine Learning\nThe relationship between Artificial Intelligence (AI) and Machine Learning (ML) is hierarchical, where Artificial Intelligence represents the broad overarching field and Machine Learning is a specialized subset within it. Artificial Intelligence encompasses any technique, algorithm, or system that enables computers to mimic human intelligence, including rule-based logic, search algorithms, knowledge graphs, robotics, and automated planning. A traditional chess program using hard-coded evaluation heuristics and minimax search trees qualifies as AI, even though it does not learn from past games. Machine Learning, by contrast, specifically focuses on algorithms that acquire knowledge and improve their performance autonomously by identifying statistical patterns in data. Therefore, while all machine learning systems are forms of artificial intelligence, not all artificial intelligence systems involve machine learning. Machine learning emerged as a dominant paradigm within AI because hand-crafting rules for complex perceptual tasks like speech recognition or image classification proved unscalable. By shifting the burden from manual rule programming to automated statistical learning from examples, machine learning unlocked modern breakthroughs across the broader AI landscape.\n\n[Doc_03] AI Agents and the Perception–Action Cycle\nOne important way to describe some AI systems is through the intelligent-agent model: an agent perceives an environment and selects actions in response. In classical AI foundations, an intelligent agent uses sensors to observe its environment and actuators to execute actions based on an internal decision-making policy. Early symbolic AI approaches relied on knowledge bases and inference engines to deduce conclusions from predefined logical axioms. However, real-world environments often involve uncertainty, incomplete information, and dynamic variables that rigid rule-based systems struggle to handle. Consequently, contemporary AI systems integrate probabilistic reasoning, search optimization, and statistical learning to navigate complex problem spaces. Key components of modern AI pipelines include data ingestion, feature representation, mathematical modeling, and automated evaluation loops. Data-driven AI systems can learn patterns from data, while rule-based and search-based systems may operate without learning from large datasets. Furthermore, ethical considerations such as algorithmic fairness, transparency, interpretability, and data privacy have become central pillars of AI system design, ensuring that automated decisions remain trustworthy, accountable, and aligned with human values across critical domains like healthcare, finance, and engineering.\n\n[Doc_09] Historical Development of AI and Machine Learning\nFrom a historical and architectural perspective, Artificial Intelligence and Machine Learning evolved to solve distinct challenges in computer science. A major early strand of AI research pursued symbolic reasoning through formal logic, search, and knowledge-based systems; other strands, including neural-network and statistical learning research, also developed over time. Although successful in constrained domains like theorem proving and industrial scheduling, top-down AI struggled with tasks humans perform effortlessly, such as recognizing handwritten digits or understanding spoken language. Machine learning developed as a complementary data-driven approach, drawing on statistics, optimization, and pattern recognition. Rather than encoding high-level logic upfront, ML algorithms extract low-level statistical correlations directly from empirical observations. In modern enterprise architectures, AI and ML frequently work together rather than in isolation. For instance, an intelligent document processing system may use machine learning models to extract entities and classify text, while applying rule-based AI business logic to enforce compliance policies and route workflows. Recognizing how AI defines the overarching goal of intelligent behavior while ML provides the data-driven learning mechanism clarifies their complementary roles in technology.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:15.4717837Z",
+        "message": {
+          "role": "assistant",
+          "content": "Artificial Intelligence (AI) is a broad field that encompasses any technique, algorithm, or system enabling computers to mimic human intelligence, including rule-based logic, search algorithms, knowledge graphs, robotics, and automated planning. Machine Learning (ML), on the other hand, is a specialized subset of AI that focuses on algorithms that acquire knowledge and improve their performance autonomously by identifying statistical patterns in data. Therefore, while all machine learning systems are forms of artificial intelligence, not all artificial intelligence systems involve machine learning."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 533028300,
+        "load_duration": 3000100,
+        "prompt_eval_count": 759,
+        "prompt_eval_cached_count": 67,
+        "prompt_eval_duration": 63792000,
+        "eval_count": 102,
+        "eval_duration": 456951000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:15.8642421Z",
+        "message": {
+          "role": "assistant",
+          "content": "There is no specific document context provided for this question. In general knowledge, AI (Artificial Intelligence) is a broader concept that encompasses Machine Learning (ML). Machine Learning is a subset of AI that involves the use of algorithms to enable machines to improve their performance on a specific task through experience. Essentially, Machine Learning is the process by which AI systems learn and make decisions or predictions based on data."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 375254000,
+        "load_duration": 3000100,
+        "prompt_eval_count": 86,
+        "prompt_eval_cached_count": 78,
+        "prompt_eval_duration": 9838000,
+        "eval_count": 81,
+        "eval_duration": 351904000
+      }
+    },
+    {
+      "question_id": "Q04",
+      "top3_docs": [
+        "Doc_10",
+        "Doc_11",
+        "Doc_12"
+      ],
+      "document_context": "[Doc_10] Introduction to Deep Learning\nDeep Learning is a specialized subfield of machine learning inspired by the structure and function of the human brain, utilizing multi-layered artificial neural networks to model complex patterns in large datasets. Unlike traditional machine learning algorithms that rely heavily on manual feature engineering by domain experts, deep learning models automatically learn hierarchical representations of data directly from raw inputs. In a deep neural network, information passes sequentially through multiple hidden layers of interconnected computational nodes. In some architectures, especially convolutional networks for images, earlier layers may learn lower-level patterns and later layers may combine them into more abstract representations; the exact representations depend on the model and data. This automated representation learning makes deep learning exceptionally powerful for unstructured data modalities, including images, audio waveforms, video streams, and natural language text. Enabled by advances in Graphics Processing Units (GPUs) and massive digital datasets, deep learning powers state-of-the-art technologies such as large language models, real-time speech translation, autonomous driving perception systems, and advanced medical diagnostics.\n\n[Doc_11] Deep Learning Architectures and Scaling\nA defining characteristic of Deep Learning is its scalability with data volume and computational power compared to classical machine learning methods. The benefit of additional data and compute depends on the task, model, and data quality. Deep learning can benefit substantially from scale in many domains, but improvement is not guaranteed and classical methods can remain highly competitive, especially on structured data. This capability stems from deep hierarchical architectures such as Convolutional Neural Networks (CNNs) for spatial grid data, Recurrent Neural Networks (RNNs) for sequential data, and Transformers using self-attention mechanisms for long-range dependencies. Training these architectures commonly uses backpropagation to compute gradients and optimizers such as stochastic gradient descent (SGD) or Adam to update parameters, which efficiently propagate error gradients backward across dozens or hundreds of layers. However, deep learning requires substantial hardware acceleration, large labeled or self-supervised datasets, and careful regularization techniques to prevent overfitting and ensure stable numerical convergence during optimization.\n\n[Doc_12] Tensors and Automatic Differentiation\nIn modern Deep Learning frameworks such as PyTorch, data representation and mathematical operations are built around multi-dimensional arrays called tensors. A tensor generalizes scalars, vectors, and matrices to arbitrary dimensions, serving as the fundamental data structure flowing through deep neural network layers. For example, a grayscale image can be represented as a two-dimensional tensor of pixel intensities, while a batch of color images forms a four-dimensional tensor encoding batch size, color channels, height, and width. Deep learning frameworks execute high-speed tensor operations—such as matrix multiplications, element-wise activations, and convolutions—on hardware accelerators such as GPUs; support for other accelerators depends on the framework and setup. A crucial feature of modern deep learning libraries is automatic differentiation, often called autograd. As tensor operations execute during the forward pass, the framework dynamically constructs a computational graph tracking every mathematical transformation. During the backward pass, autograd traverses this graph in reverse to compute gradients automatically, enabling seamless optimization of deep multi-layer architectures without manual calculus derivations.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:16.4632202Z",
+        "message": {
+          "role": "assistant",
+          "content": "Deep Learning is a specialized subfield of machine learning that uses multi-layered artificial neural networks to model complex patterns in large datasets. It is inspired by the structure and function of the human brain and can automatically learn hierarchical representations of data directly from raw inputs. Unlike traditional machine learning, which relies on manual feature engineering, deep learning models can learn these representations automatically. This makes deep learning exceptionally powerful for unstructured data modalities such as images, audio, video, and text. It benefits from advances in hardware, particularly Graphics Processing Units (GPUs), and large digital datasets."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 596476000,
+        "load_duration": 2999500,
+        "prompt_eval_count": 715,
+        "prompt_eval_cached_count": 67,
+        "prompt_eval_duration": 65486000,
+        "eval_count": 116,
+        "eval_duration": 519419000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:16.6707563Z",
+        "message": {
+          "role": "assistant",
+          "content": "Deep Learning is a subset of machine learning that uses neural networks with multiple layers to model and solve complex problems. It is capable of learning and making predictions or decisions based on complex data."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 188535800,
+        "load_duration": 2500800,
+        "prompt_eval_count": 81,
+        "prompt_eval_cached_count": 73,
+        "prompt_eval_duration": 10597000,
+        "eval_count": 38,
+        "eval_duration": 164935000
+      }
+    },
+    {
+      "question_id": "Q05",
+      "top3_docs": [
+        "Doc_13",
+        "Doc_15",
+        "Doc_14"
+      ],
+      "document_context": "[Doc_13] Artificial Neurons and Activation Functions\nAn Artificial Neural Network (ANN) is a computational model inspired by biological neural networks in animal brains, designed to recognize patterns and approximate complex mathematical functions. A common building block of a neural network is the artificial neuron, often called a unit or node; a perceptron is a particular simplified neuron model. Each neuron receives one or more numerical inputs, multiplies each input by a learnable weight, sums the weighted inputs with a bias term, and then applies an activation function. This linear combination is then passed through a non-linear activation function, such as Rectified Linear Unit (ReLU), Sigmoid, or Hyperbolic Tangent (Tanh), to produce the neuron's output signal. Non-linear activation functions are essential because, without them, a multi-layer network would collapse into a simple linear transformation incapable of modeling complex real-world relationships. By connecting thousands or millions of artificial neurons across structured layers, neural networks transform raw numerical inputs into sophisticated predictions for classification, regression, and pattern recognition tasks.\n\n[Doc_15] Forward Propagation and Backpropagation\nTraining a Neural Network to make accurate predictions relies on an iterative two-phase learning cycle consisting of forward propagation and backpropagation. During forward propagation, input data enters the network and passes layer by layer through weights, biases, and activation functions until the output layer generates a prediction. Next, a loss function compares this prediction against the true target label to measure the exact prediction error. Backpropagation applies the chain rule through the computational graph to calculate how the loss changes with respect to the network parameters. Using the chain rule of calculus, backpropagation efficiently computes the gradient of the loss function with respect to every individual weight and bias in the network. Once all gradients are calculated, an optimization algorithm such as Stochastic Gradient Descent updates each weight slightly in the direction that reduces the error. Repeating this forward-and-backward cycle across thousands of training batches gradually tunes the network's parameters, enabling it to generalize accurately to new inputs.\n\n[Doc_14] Feedforward Neural Network Architecture\nThe architecture of a standard feedforward Neural Network is organized into three distinct types of layers: an input layer, one or more hidden layers, and an output layer. The input layer receives raw feature values from the dataset and passes them forward without performing mathematical transformations; the number of nodes in this layer matches the dimensionality of the input features. Following the input layer are one or more hidden layers, where neurons perform weighted summations and non-linear activations to extract intermediate representations from the data. Networks with multiple hidden layers are referred to as Deep Neural Networks or Multilayer Perceptrons (MLPs). Finally, the output layer produces the network's final prediction, configured according to the specific task: a single linear neuron for continuous regression, a sigmoid-based output for binary classification or a softmax-based output for mutually exclusive multi-class classification, although some training setups use raw logits with a loss function that applies the corresponding transformation internally. Information flows sequentially from input to output during forward propagation, while synaptic connection weights between adjacent layers encode the learned knowledge of the network.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:17.4777752Z",
+        "message": {
+          "role": "assistant",
+          "content": "A Neural Network is a computational model inspired by biological neural networks in animal brains, designed to recognize patterns and approximate complex mathematical functions. It consists of artificial neurons, or units, organized into layers such as an input layer, one or more hidden layers, and an output layer. Each neuron receives inputs, multiplies them by learnable weights, sums them with a bias term, and then applies an activation function to produce an output signal. Non-linear activation functions are essential for modeling complex relationships. Neural Networks are used for tasks like classification, regression, and pattern recognition. They are trained using an iterative two-phase learning cycle: forward propagation and backpropagation. During forward propagation, input data is processed through the network, and during backpropagation, the network adjusts its parameters to minimize the error between predicted and actual outputs."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 794521100,
+        "load_duration": 5000800,
+        "prompt_eval_count": 714,
+        "prompt_eval_cached_count": 67,
+        "prompt_eval_duration": 58655000,
+        "eval_count": 165,
+        "eval_duration": 722246000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:17.6924677Z",
+        "message": {
+          "role": "assistant",
+          "content": "A Neural Network is a type of machine learning model inspired by the structure and function of the human brain. It consists of layers of interconnected \"neurons\" that process information and make predictions or decisions based on input data."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 213588200,
+        "load_duration": 2498300,
+        "prompt_eval_count": 82,
+        "prompt_eval_cached_count": 74,
+        "prompt_eval_duration": 9297000,
+        "eval_count": 45,
+        "eval_duration": 191759000
+      }
+    },
+    {
+      "question_id": "Q06",
+      "top3_docs": [
+        "Doc_16",
+        "Doc_19",
+        "Doc_18"
+      ],
+      "document_context": "[Doc_16] Supervised Learning Fundamentals\nSupervised Learning is a foundational machine learning paradigm in which an algorithm learns a mapping function from input features to output targets using a labeled training dataset. In supervised learning, every training example consists of an input vector paired with a known, correct ground-truth label provided by human annotators or historical records. During training, the model generates predictions for the input features, compares them against the ground-truth labels using a loss function, and iteratively adjusts its internal parameters to minimize prediction errors. The primary objective is to learn a generalizable relationship between inputs and outputs so that the trained model can accurately predict labels for new, previously unseen input data. Supervised learning is widely used in practical applications where historical labeled outcomes are available, such as predicting housing prices from property attributes, diagnosing diseases from medical scans, classifying spam emails, and forecasting customer demand. Depending on whether the target labels are discrete categories or continuous numbers, supervised learning divides into classification and regression tasks.\n\n[Doc_19] Unsupervised Learning Fundamentals\nUnsupervised Learning is a machine learning paradigm in which algorithms analyze and discover hidden patterns, intrinsic structures, or natural groupings within datasets that contain no labeled target outputs. Unlike supervised learning, where a teacher signal guides the model toward known answers, unsupervised learning operates exclusively on raw input features without human-provided annotations or ground-truth categories. The primary goal is to explore the underlying probability distribution or geometric structure of the data to uncover meaningful relationships that might not be immediately apparent to human analysts. Because unlabeled data is abundant and inexpensive to collect across digital systems, unsupervised learning is invaluable for exploratory data analysis, customer segmentation, anomaly detection, and data compression. By organizing unstructured information into coherent representations, unsupervised algorithms also serve as powerful preprocessing steps that improve the efficiency and accuracy of downstream supervised machine learning pipelines.\n\n[Doc_18] Data Requirements and Challenges in Supervised Learning\nWhile Supervised Learning delivers high predictive accuracy across numerous industrial and scientific applications, its effectiveness relies on strict data prerequisites and careful validation practices. The primary requirement of supervised learning is access to sufficiently large, representative, and accurately labeled training datasets. Acquiring high-quality ground-truth labels is often expensive, time-consuming, and dependent on specialized human expertise, particularly in fields like medical imaging, legal document review, or speech transcription. Furthermore, noisy or inconsistent labels in the training set can mislead the learning algorithm and degrade real-world performance. Another critical challenge is class imbalance, where certain target categories appear far more frequently than others—such as fraudulent credit card transactions representing less than one percent of all activity. If unaddressed, a supervised model may achieve superficially high overall accuracy simply by predicting the majority class. Practitioners address these issues with careful data collection and label review, suitable validation, class weighting or resampling when appropriate, and metrics such as precision, recall, and F1-score. Stratified splitting can preserve class proportions across subsets, but by itself does not correct class imbalance.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:18.3446586Z",
+        "message": {
+          "role": "assistant",
+          "content": "Supervised Learning is a machine learning paradigm where an algorithm learns a mapping function from input features to output targets using a labeled training dataset. Every training example consists of an input vector paired with a known, correct ground-truth label. The primary objective is to learn a generalizable relationship between inputs and outputs so that the trained model can accurately predict labels for new, previously unseen input data. This learning process involves comparing the model's predictions against the ground-truth labels using a loss function, adjusting the model's parameters to minimize prediction errors, and is widely used in applications like predicting housing prices, diagnosing diseases, classifying spam emails, and forecasting customer demand."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 650139200,
+        "load_duration": 3497000,
+        "prompt_eval_count": 697,
+        "prompt_eval_cached_count": 67,
+        "prompt_eval_duration": 56281000,
+        "eval_count": 133,
+        "eval_duration": 581849000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:18.5144927Z",
+        "message": {
+          "role": "assistant",
+          "content": "Supervised learning is a type of machine learning where an algorithm learns to map input variables to an output variable by repeatedly considering examples provided by a human teacher."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 157334100,
+        "load_duration": 3501100,
+        "prompt_eval_count": 82,
+        "prompt_eval_cached_count": 74,
+        "prompt_eval_duration": 9235000,
+        "eval_count": 32,
+        "eval_duration": 135710000
+      }
+    },
+    {
+      "question_id": "Q07",
+      "top3_docs": [
+        "Doc_19",
+        "Doc_21",
+        "Doc_20"
+      ],
+      "document_context": "[Doc_19] Unsupervised Learning Fundamentals\nUnsupervised Learning is a machine learning paradigm in which algorithms analyze and discover hidden patterns, intrinsic structures, or natural groupings within datasets that contain no labeled target outputs. Unlike supervised learning, where a teacher signal guides the model toward known answers, unsupervised learning operates exclusively on raw input features without human-provided annotations or ground-truth categories. The primary goal is to explore the underlying probability distribution or geometric structure of the data to uncover meaningful relationships that might not be immediately apparent to human analysts. Because unlabeled data is abundant and inexpensive to collect across digital systems, unsupervised learning is invaluable for exploratory data analysis, customer segmentation, anomaly detection, and data compression. By organizing unstructured information into coherent representations, unsupervised algorithms also serve as powerful preprocessing steps that improve the efficiency and accuracy of downstream supervised machine learning pipelines.\n\n[Doc_21] Evaluating Unsupervised Learning\nEvaluating and deploying Unsupervised Learning models presents unique methodological challenges compared to supervised learning because there are no ground-truth target labels against which predictions can be directly scored. When ground-truth labels are unavailable, practitioners may use internal metrics and domain knowledge; if external labels or downstream outcomes exist, they can also support evaluation. For instance, in clustering tasks, metrics such as the Silhouette Score or Davies-Bouldin Index measure how compact and well-separated the resulting clusters are in feature space. Similarly, in Principal Component Analysis, engineers examine the explained variance ratio to determine how much original information is retained after reducing dimensions. Furthermore, unsupervised algorithms often require careful selection of hyperparameters—such as choosing the optimal number of clusters k in K-Means—using heuristics like the Elbow Method. Despite these evaluation complexities, unsupervised learning remains essential for detecting novel cybersecurity intrusions, identifying manufacturing defects as anomalies, and uncovering latent topics across massive text corpora.\n\n[Doc_20] Clustering and Dimensionality Reduction\nUnsupervised Learning algorithms generally fall into three primary methodological categories: clustering, dimensionality reduction, and association rule mining. Clustering algorithms group similar data points together into distinct clusters such that items within the same cluster share high similarity while differing significantly from items in other clusters. Popular clustering techniques include K-Means, which partitions data into a predefined number of centroids, and DBSCAN, which identifies dense regions of arbitrary shape while flagging isolated outliers. Dimensionality-reduction techniques map high-dimensional data into fewer dimensions. PCA constructs components that capture as much variance as possible; t-SNE is mainly used to visualize local neighborhood structure and should not be interpreted as preserving global distances or all variance. Depending on the method and task, dimensionality reduction can support visualization, compress representations, or reduce computational cost; it does not necessarily remove only redundant features. Meanwhile, association rule learning algorithms, such as Apriori, uncover frequent co-occurrence patterns among variables in large transactional databases, enabling applications like market basket analysis and automated product recommendation engines.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:19.0829555Z",
+        "message": {
+          "role": "assistant",
+          "content": "Unsupervised Learning is a machine learning approach where algorithms analyze datasets to find hidden patterns, structures, or natural groupings within the data. Unlike supervised learning, it does not use labeled target outputs. The primary goal is to explore the underlying probability distribution or geometric structure of the data to uncover meaningful relationships. Unsupervised Learning is valuable for exploratory data analysis, customer segmentation, anomaly detection, and data compression. It operates on raw input features without human-provided annotations. Common unsupervised learning techniques include clustering, dimensionality reduction, and association rule mining."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 566766200,
+        "load_duration": 3500400,
+        "prompt_eval_count": 697,
+        "prompt_eval_cached_count": 67,
+        "prompt_eval_duration": 54946000,
+        "eval_count": 114,
+        "eval_duration": 499455000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:19.3050079Z",
+        "message": {
+          "role": "assistant",
+          "content": "Unsupervised Learning is a type of machine learning where the model learns to recognize patterns and structures in the data without the need for labeled responses. It is used for tasks such as clustering and dimensionality reduction."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 203552400,
+        "load_duration": 3003200,
+        "prompt_eval_count": 83,
+        "prompt_eval_cached_count": 75,
+        "prompt_eval_duration": 10010000,
+        "eval_count": 43,
+        "eval_duration": 181312000
+      }
+    },
+    {
+      "question_id": "Q08",
+      "top3_docs": [
+        "Doc_24",
+        "Doc_22",
+        "Doc_23"
+      ],
+      "document_context": "[Doc_24] Algorithms for Classification and Regression\nMany machine learning algorithms can be adapted to solve both Classification and Regression problems, though their internal decision mechanisms operate differently for each task. For instance, a Decision Tree in classification splits data nodes to maximize class purity using metrics like Gini Impurity or Information Gain, assigning the majority class at each leaf node. In regression, decision-tree splits are commonly selected to reduce a regression impurity measure such as squared error, and a leaf commonly predicts the mean target value of its training samples. Similarly, K-Nearest Neighbors assigns the most frequent label among nearby points for classification, whereas it computes the mean target value of neighbors for regression. Notably, despite its name, Logistic Regression is a classification algorithm that applies a sigmoid function to linear outputs to model class probabilities, whereas Linear Regression models a numerical target as a linear function of the input features (with an intercept). Understanding how algorithms adapt between discrete decision boundaries and continuous function approximation enables practitioners to select the right formulation for any supervised problem.\n\n[Doc_22] Classification and Regression\nClassification and Regression are the two primary categories of supervised machine learning tasks, distinguished fundamentally by the nature of the target output variable they predict. Classification predicts discrete, categorical class labels from a predefined finite set of options. For example, determining whether an incoming email is spam or legitimate represents binary classification, while categorizing news articles into sports, politics, technology, or finance represents multi-class classification. In contrast, Regression predicts continuous, numerical quantities that can take any real value within a range. Examples of regression tasks include forecasting tomorrow's exact temperature in degrees Celsius, estimating the market price of a house in dollars, or predicting patient length of stay in days. While both tasks learn a mapping function from input features to outputs using labeled training data, the distinction between discrete categories and continuous values dictates the choice of output layer design, loss functions, and performance evaluation metrics.\n\n[Doc_23] Loss Functions and Metrics for Classification and Regression\nBecause Classification and Regression produce fundamentally different types of outputs, they require distinct mathematical loss functions and evaluation metrics during model training and testing. Classification models produce class scores or, in suitable model configurations, probability estimates. Common training objectives include binary or categorical cross-entropy; a score should not automatically be assumed to be a calibrated probability. Classification performance is evaluated using confusion matrices and derived metrics including Accuracy, Precision, Recall, F1-Score, and Area Under the ROC Curve (AUC-ROC). AUC-ROC is useful for evaluating ranking performance across classification thresholds, but its suitability depends on the problem, class distribution, and evaluation objective; precision-recall analysis may be more informative in some highly imbalanced classification tasks. Conversely, regression models output continuous numerical estimates directly, trained using loss functions such as Mean Squared Error (MSE), Mean Absolute Error (MAE), or Huber Loss. Regression quality is commonly evaluated using Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and the Coefficient of Determination (R-squared). R-squared compares the model's predictions with a baseline that predicts the target mean; it can be negative when the model performs worse than this baseline on the evaluated data, and it should not always be interpreted as a simple percentage of variance explained.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:20.9443394Z",
+        "message": {
+          "role": "assistant",
+          "content": "Classification and regression are both supervised learning tasks, but they differ fundamentally in the nature of the target output variable they predict. Classification predicts discrete, categorical class labels from a predefined set of options, such as determining whether an email is spam or not. Regression, on the other hand, predicts continuous, numerical quantities that can take any real value within a range, such as forecasting the exact temperature or the price of a house.\n\nIn terms of algorithms, classification algorithms like Decision Trees, K-Nearest Neighbors, and Logistic Regression are designed to work with discrete outputs. For example, Decision Trees split data to maximize class purity, while K-Nearest Neighbors assigns the most frequent label among nearby points. Logistic Regression, despite its name, is a classification algorithm that uses a sigmoid function to model class probabilities.\n\nRegression algorithms, such as Decision Trees, K-Nearest Neighbors, and Linear Regression, are designed to work with continuous outputs. For instance, Decision Trees in regression split data to minimize regression impurity measures like squared error, and a leaf predicts the mean target value of its training samples. K-Nearest Neighbors in regression computes the mean target value of neighbors. Linear Regression models a numerical target as a linear function of the input features.\n\nIn terms of loss functions and evaluation metrics, classification tasks use loss functions like binary or categorical cross-entropy, and evaluation metrics such as Accuracy, Precision, Recall, F1-Score, and AUC-ROC. Regression tasks use loss functions like Mean Squared Error (MSE), Mean Absolute Error (MAE), or Huber Loss, and evaluation metrics like Root Mean Squared Error (RMSE), Mean Absolute Error (MAE), and the Coefficient of Determination (R-squared)."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 1625831300,
+        "load_duration": 3002100,
+        "prompt_eval_count": 749,
+        "prompt_eval_cached_count": 67,
+        "prompt_eval_duration": 63369000,
+        "eval_count": 355,
+        "eval_duration": 1550450000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:21.1290967Z",
+        "message": {
+          "role": "assistant",
+          "content": "In classification and regression tasks, the main difference lies in the type of output they produce. Classification tasks predict discrete output classes, whereas regression tasks predict continuous output values."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 168254900,
+        "load_duration": 3239000,
+        "prompt_eval_count": 85,
+        "prompt_eval_cached_count": 77,
+        "prompt_eval_duration": 10075000,
+        "eval_count": 34,
+        "eval_duration": 143548000
+      }
+    },
+    {
+      "question_id": "Q09",
+      "top3_docs": [
+        "Doc_25",
+        "Doc_07",
+        "Doc_04"
+      ],
+      "document_context": "[Doc_25] Understanding Overfitting\nOverfitting is a fundamental problem in Machine Learning that occurs when a model learns the training data too closely—capturing random noise, measurement errors, and idiosyncratic fluctuations rather than the underlying generalizable pattern. An overfitted model acts like a student who memorizes exact answers to practice exam questions without understanding the core concepts. As a result, the model achieves exceptionally low error and near-perfect accuracy on the training dataset, but performs poorly when evaluated on new, unseen validation or test data. Overfitting typically arises when a model's capacity or complexity is excessively high relative to the size and noise level of the training dataset—for example, fitting a high-degree polynomial curve or a very deep, unregularized decision tree to a small sample of data points. Because the ultimate goal of machine learning is reliable generalization to real-world inputs, detecting and preventing overfitting is critical to building trustworthy predictive models.\n\n[Doc_07] Relationship Between AI and Machine Learning\nThe relationship between Artificial Intelligence (AI) and Machine Learning (ML) is hierarchical, where Artificial Intelligence represents the broad overarching field and Machine Learning is a specialized subset within it. Artificial Intelligence encompasses any technique, algorithm, or system that enables computers to mimic human intelligence, including rule-based logic, search algorithms, knowledge graphs, robotics, and automated planning. A traditional chess program using hard-coded evaluation heuristics and minimax search trees qualifies as AI, even though it does not learn from past games. Machine Learning, by contrast, specifically focuses on algorithms that acquire knowledge and improve their performance autonomously by identifying statistical patterns in data. Therefore, while all machine learning systems are forms of artificial intelligence, not all artificial intelligence systems involve machine learning. Machine learning emerged as a dominant paradigm within AI because hand-crafting rules for complex perceptual tasks like speech recognition or image classification proved unscalable. By shifting the burden from manual rule programming to automated statistical learning from examples, machine learning unlocked modern breakthroughs across the broader AI landscape.\n\n[Doc_04] Introduction to Machine Learning\nMachine Learning (ML) is a core subfield of artificial intelligence that enables computer systems to automatically learn patterns and improve performance from experience without being explicitly programmed with hard-coded rules. Instead of relying on static conditional statements written by human developers, machine learning algorithms build mathematical models based on historical sample data, known as training data. During the learning process, the algorithm analyzes input features and adjusts internal parameters to minimize prediction errors. Once trained, the resulting model can make accurate predictions, classifications, or decisions when presented with new, previously unseen data. Machine learning excels in complex domains where writing explicit rules is impractical or impossible, such as fraud detection, medical image analysis, customer churn prediction, and natural language translation. The effectiveness of any machine learning solution depends heavily on the quality, relevance, and volume of the underlying data, as well as the choice of appropriate algorithms and evaluation metrics. By transforming raw data into actionable predictive models, machine learning serves as the primary engine driving contemporary data science and intelligent software applications.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:21.5497346Z",
+        "message": {
+          "role": "assistant",
+          "content": "Overfitting in Machine Learning occurs when a model learns the training data too closely, capturing random noise and idiosyncratic fluctuations rather than the underlying generalizable pattern. This results in the model performing exceptionally well on the training data but poorly on new, unseen data. Overfitting typically happens when a model's complexity is too high relative to the amount and quality of the training data."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 418630300,
+        "load_duration": 3499600,
+        "prompt_eval_count": 710,
+        "prompt_eval_cached_count": 67,
+        "prompt_eval_duration": 58485000,
+        "eval_count": 80,
+        "eval_duration": 349053000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:21.8378274Z",
+        "message": {
+          "role": "assistant",
+          "content": "Overfitting occurs in Machine Learning when a model learns the detail and noise in the training data to the extent that it negatively impacts the performance of the model on new data. This means the model trained on a small dataset can overfit, meaning it learns the noise instead of the underlying patterns."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 274086900,
+        "load_duration": 3001600,
+        "prompt_eval_count": 85,
+        "prompt_eval_cached_count": 77,
+        "prompt_eval_duration": 9251000,
+        "eval_count": 60,
+        "eval_duration": 253563000
+      }
+    },
+    {
+      "question_id": "Q10",
+      "top3_docs": [
+        "Doc_29",
+        "Doc_30",
+        "Doc_27"
+      ],
+      "document_context": "[Doc_29] Training, Validation, Test Sets and Cross-Validation\nIn complex Machine Learning workflows that involve tuning model hyperparameters or comparing multiple candidate architectures, practitioners extend the standard train-test split into a three-way partition: training, validation, and testing datasets. While the training set fits model parameters, the validation dataset provides an intermediate evaluation benchmark used repeatedly to select optimal hyperparameters—such as learning rates, regularization strengths, or network depths—and to trigger early stopping. If engineers tuned hyperparameters directly on the testing set, information from the test data would leak into the design choices, compromising its objectivity. Therefore, the testing set remains strictly locked away until all model selection and hyperparameter tuning decisions are finalized, serving as a single, unbiased final exam. When working with smaller datasets where holding out a separate validation set reduces training data excessively, K-Fold Cross-Validation partitions the training data into k equal subsets, iteratively training on k-1 folds and validating on the remaining fold.\n\n[Doc_30] Preventing Data Leakage\nMaintaining strict data hygiene during dataset splitting is essential to prevent data leakage, a subtle error that invalidates machine learning evaluations. Data leakage occurs when information from outside the training dataset inadvertently influences the model training process, leading to artificially inflated test metrics that collapse in real-world production. A common cause of data leakage is applying preprocessing transformations—such as feature scaling, normalization, mean imputation, or TF-IDF vectorization—across the entire dataset before splitting into training and testing sets. Doing so allows statistical properties of the test set, such as its mean and variance, to leak into the training pipeline. To prevent leakage, all preprocessing transformers must be fitted exclusively on the training dataset and then applied to transform the validation and testing sets. For time-series data, evaluation should respect time order and the intended forecasting setup. For grouped data, use a group-aware split so related records from the same entity do not appear across training and test subsets. Stratification preserves class proportions; it does not, by itself, prevent group leakage.\n\n[Doc_27] Regularization and Overfitting Prevention\nMachine learning engineers employ several proven regularization and data strategies to prevent overfitting and improve model generalization. One primary approach is collecting more diverse, high-quality training data, which makes it harder for the model to memorize individual noise points. When additional data is unavailable, data augmentation artificially expands the training set by applying realistic transformations such as image rotations or flips. Algorithmic regularization techniques directly penalize excessive model complexity during training: L1 (Lasso) and L2 (Ridge) regularization add penalty terms proportional to the magnitude of model weights to the loss function, discouraging overly large parameter values. In neural networks, Dropout randomly deactivates a fraction of neurons during each training step, forcing the network to learn redundant, robust representations. Early stopping monitors validation performance and stops training when further optimization no longer improves the selected criterion. Decision-tree complexity can be controlled before training (for example, with a maximum depth) or reduced after training through pruning; these are related but distinct techniques.",
+      "with_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:22.1954639Z",
+        "message": {
+          "role": "assistant",
+          "content": "The purpose of the training dataset is to fit model parameters. The validation dataset is used to select optimal hyperparameters and to trigger early stopping, serving as an intermediate evaluation benchmark. The testing dataset, which is not used for training, is used as a final, unbiased evaluation of the model's performance."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 336636700,
+        "load_duration": 3500100,
+        "prompt_eval_count": 712,
+        "prompt_eval_cached_count": 68,
+        "prompt_eval_duration": 57997000,
+        "eval_count": 61,
+        "eval_duration": 265954000
+      },
+      "without_docs": {
+        "model": "qwen2.5:3b",
+        "created_at": "2026-12-05T14:54:22.3098126Z",
+        "message": {
+          "role": "assistant",
+          "content": "The purpose of training and testing datasets is to train machine learning models and to test their performance, respectively."
+        },
+        "done": true,
+        "done_reason": "stop",
+        "total_duration": 113281900,
+        "load_duration": 2498700,
+        "prompt_eval_count": 86,
+        "prompt_eval_cached_count": 78,
+        "prompt_eval_duration": 9731000,
+        "eval_count": 22,
+        "eval_duration": 92001000
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+Understanding Overfitting
+
+Overfitting is a fundamental problem in Machine Learning that occurs when a model learns the training data too closely—capturing random noise, measurement errors, and idiosyncratic fluctuations rather than the underlying generalizable pattern. An overfitted model acts like a student who memorizes exact answers to practice exam questions without understanding the core concepts. As a result, the model achieves exceptionally low error and near-perfect accuracy on the training dataset, but performs poorly when evaluated on new, unseen validation or test data. Overfitting typically arises when a model's capacity or complexity is excessively high relative to the size and noise level of the training dataset—for example, fitting a high-degree polynomial curve or a very deep, unregularized decision tree to a small sample of data points. Because the ultimate goal of machine learning is reliable generalization to real-world inputs, detecting and preventing overfitting is critical to building trustworthy predictive models.
+
+Source: Google for Developers — https://developers.google.com/machine-learning/crash-course/overfitting/overfitting

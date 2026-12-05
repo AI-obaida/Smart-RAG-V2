@@ -1,0 +1,11 @@
+﻿question_id,context_core_answer,baseline_core_answer,context_document_citations,qualitative_review
+Q01,CORRECT,CORRECT,MISSING,Context answer adds supported subfields and goals; baseline definition is adequate.
+Q02,CORRECT,CORRECT,MISSING,"Context answer adds supported training process, examples and data quality; baseline definition is adequate."
+Q03,CORRECT,CORRECT,MISSING,Context answer explicitly distinguishes rule-based AI from ML; baseline conveys the hierarchy.
+Q04,CORRECT,CORRECT,MISSING,Context answer adds hierarchical representations and applications; manual feature engineering and large datasets are typical rather than universal.
+Q05,CORRECT,CORRECT,MISSING,"Context answer explains neurons, layers and training; technically the optimizer updates parameters using gradients computed by backpropagation. Baseline definition is adequate."
+Q06,CORRECT,PARTIAL,MISSING,Context answer explicitly identifies labeled input-output pairs and generalization; baseline does not clearly state labeled data and implies a human teacher.
+Q07,CORRECT,CORRECT,MISSING,Context answer adds supported applications and techniques; baseline correctly describes unlabeled patterns.
+Q08,CORRECT,CORRECT,MISSING,"Context answer adds examples, algorithms and metrics; baseline correctly distinguishes categorical and continuous outputs."
+Q09,CORRECT,CORRECT,MISSING,"Context answer explains noise, training/test behavior and complexity; baseline captures the core idea."
+Q10,CORRECT,CORRECT,MISSING,"Context answer describes training, validation and held-out testing more clearly; baseline conveys the basic distinction but is terse."

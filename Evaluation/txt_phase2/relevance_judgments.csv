@@ -1,0 +1,11 @@
+﻿question_id,question,relevant_docs,notes
+Q01,What is Artificial Intelligence (AI)?,Doc_01;Doc_02,Doc_01 defines AI; Doc_02 explains AI types
+Q02,What is Machine Learning?,Doc_04,Doc_04 defines Machine Learning
+Q03,What is the difference between AI and Machine Learning?,Doc_07,Doc_07 contrasts AI and ML
+Q04,What is Deep Learning?,Doc_10;Doc_11,Doc_10 defines Deep Learning; Doc_11 covers architectures
+Q05,What is a Neural Network?,Doc_13;Doc_14;Doc_15,Doc_13 covers neurons/ANNs; Doc_14 feedforward; Doc_15 forward/backprop
+Q06,What is Supervised Learning?,Doc_16;Doc_17;Doc_18,Doc_16 defines supervised learning; Doc_17 algorithms; Doc_18 data challenges
+Q07,What is Unsupervised Learning?,Doc_19;Doc_20;Doc_21,Doc_19 defines unsupervised learning; Doc_20 clustering/dim reduction; Doc_21 evaluation
+Q08,What is the difference between classification and regression?,Doc_22;Doc_23;Doc_24,Doc_22 contrasts classification vs regression; Doc_23 metrics; Doc_24 algorithms
+Q09,What is overfitting in Machine Learning?,Doc_25;Doc_27,Doc_25 defines overfitting; Doc_27 covers prevention/regularization
+Q10,What is the purpose of training and testing datasets?,Doc_28;Doc_29,Doc_28 and Doc_29 cover train/test splitting and generalization
